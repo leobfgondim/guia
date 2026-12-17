@@ -78,6 +78,17 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 .eb::before{content:'';display:inline-block;width:28px;height:1px;background:var(--o);vertical-align:middle;margin-right:12px}
 .final .eb::before,.dark .eb::before{background:#d8c193}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.modal{position:fixed;inset:0;background:rgba(18,61,60,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:50;backdrop-filter:blur(4px)}
+.modal.on{display:flex;animation:rise .35s both}
+.modal form{background:var(--s);border-radius:14px;padding:32px 28px;max-width:440px;width:100%;box-shadow:0 40px 90px rgba(0,0,0,.4);position:relative}
+.modal h3{font-size:30px;margin-bottom:6px}.modal p{font-size:14px;color:var(--m);margin-bottom:18px}
+.modal label{display:block;font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;margin:12px 0 5px}
+.modal input[type=text],.modal input[type=email],.modal input[type=tel]{width:100%;padding:14px;border:1px solid #cdbf9f;border-radius:6px;background:#fff;font:inherit;font-size:16px;color:var(--t)}
+.modal .ck{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--m);margin:16px 0 18px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:400}
+.modal .ck input{margin-top:3px}.modal button.btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+.modal .x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--m)}
+.modal .err{color:#a33;font-size:13px;margin-top:10px;display:none}
 </style></head><body>
 
 <div class="top"><div class="wrap"><span>LEONARDO GONDIM · NUTRICIONISTA ESPORTIVO</span><span>FORTALEZA</span></div></div>
@@ -88,7 +99,7 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 <p class="sub">As melhores escolhas para a sua refeição livre, feito por um nutricionista, na palma da mão.</p>
 <a class="btn" href="#COMPRAR" data-buy>Quero o guia por R$ 9,90</a>
 <p class="small">Pagamento único no Pix ou no cartão. Sem mensalidade.</p></div>
-<img class="shot" src="img/capa.jpg" alt="Capa do Guia de escolhas saudáveis em restaurantes de Fortaleza"></div></header>
+<img class="shot" src="img/produto.jpg" alt="Guia de escolhas saudáveis em restaurantes de Fortaleza: livro e páginas no celular"></div></header>
 
 <section class="dark"><div class="wrap rv">
 <div class="eb">O que é</div><h2>Sair para comer sem derrubar a sua semana.</h2>
@@ -118,7 +129,7 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 
 <section style="padding-top:0"><div class="wrap who rv">
 <div class="eb">Perguntas frequentes</div><h2 style="margin-bottom:24px">Antes de comprar</h2>
-<details><summary>Como recebo o guia?</summary><p>Depois de pagar, é só mandar o comprovante no nosso WhatsApp e enviamos o guia para você. <a href="https://wa.me/5585991430433?text=Oi!%20Acabei%20de%20comprar%20o%20Guia%20de%20restaurantes%20de%20Fortaleza%20e%20vou%20mandar%20o%20comprovante." style="color:inherit;font-weight:600">Clique aqui para falar com a gente.</a></p></details>
+<details><summary>Como recebo o guia?</summary><p>Logo depois do pagamento você volta para uma página com o botão para baixar o guia em PDF. Se tiver qualquer problema, é só chamar a gente no WhatsApp. <a href="https://wa.me/5585991430433?text=Oi!%20Acabei%20de%20comprar%20o%20Guia%20de%20restaurantes%20de%20Fortaleza%20e%20vou%20mandar%20o%20comprovante." style="color:inherit;font-weight:600">Clique aqui para falar com a gente.</a></p></details>
 <details><summary>Como eu pago?</summary><p>Pix ou cartão, pagamento único de R$ 9,90.</p></details>
 <details><summary>Vem atualização?</summary><p>Sim. Quem já tem o guia recebe cada nova edição de graça.</p></details>
 <details><summary>Os valores de calorias são exatos?</summary><p>São estimativas, e os cardápios dos restaurantes mudam. O guia não substitui o acompanhamento individual com nutricionista.</p></details>
@@ -126,14 +137,40 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 
 <section class="dark final"><div class="wrap rv">
 <div class="eb">Pagamento único</div><div class="price">R$ 9,90</div>
-<p style="margin-bottom:28px">Guia em PDF. Depois de pagar, mande o comprovante no nosso WhatsApp e receba o guia.</p>
+<p style="margin-bottom:28px">Guia em PDF liberado na hora, logo depois do pagamento.</p>
 <a class="btn" href="#COMPRAR" data-buy>Quero o guia por R$ 9,90</a>
 </div></section>
 
 <footer><div class="wrap">Leonardo Gondim · Nutricionista esportivo · Fortaleza · @leogondim_nutri
 <small>Os valores de calorias e proteína são estimativas. O guia não substitui o acompanhamento individual com nutricionista.</small></div></footer>
-<script>/* Prévia: o botão aponta para o link de pagamento da InfinitePay quando ele for definido. */
-var LINK='https://link.infinitepay.io/leonardo_gondim_/VC05-6UCerthcvB-9,90';document.querySelectorAll('[data-buy]').forEach(function(a){if(LINK)a.href=LINK;else a.addEventListener('click',function(e){e.preventDefault();});});</script>
+<script>
+var FALLBACK='https://link.infinitepay.io/leonardo_gondim_/VC05-6UCerthcvB-9,90';
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLScMw-NdExsUPTGn3dhyHqu69Gcgm48459Ahi7nE5sTdjHlXCA/formResponse';
+var m=document.getElementById('m');
+document.querySelectorAll('[data-buy]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();m.classList.add('on');setTimeout(function(){document.getElementById('nm').focus()},50)})});
+document.getElementById('mx').onclick=function(){m.classList.remove('on')};
+m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim(),tl=document.getElementById('tl').value.replace(/\D/g,''),er=document.getElementById('er');
+er.style.display='none';
+if(nm.length<2||!/^\S+@\S+\.\S+$/.test(em)||tl.length<10||!document.getElementById('ok').checked){er.textContent='Confira nome, e-mail, telefone com DDD e marque a autorização.';er.style.display='block';return}
+var go=document.getElementById('go');go.textContent='Aguarde...';go.disabled=true;
+var fd=new URLSearchParams();fd.append('entry.1324313754',nm);fd.append('entry.903860186',em);fd.append('entry.4133933',tl);
+var save=fetch(FORM,{method:'POST',mode:'no-cors',body:fd}).catch(function(){});
+var ph=tl.length<=11?'+55'+tl:'+'+tl;
+var link=fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'leonardo_gondim_',order_nsu:'guia-'+Date.now(),items:[{description:'Guia de escolhas saudáveis em restaurantes de Fortaleza',quantity:1,price:990}],redirect_url:'https://leobfgondim.github.io/guia/obrigado.html',customer:{name:nm,email:em,phone_number:ph}})}).then(function(r){return r.json()}).then(function(j){return j.url||FALLBACK}).catch(function(){return FALLBACK});
+Promise.all([save,link]).then(function(r){location.href=r[1]});
+setTimeout(function(){location.href=FALLBACK},9000);
+});
+</script>
+<div class="modal" id="m"><form id="f" novalidate><button type="button" class="x" id="mx" aria-label="Fechar">×</button>
+<h3>Quase lá</h3><p>Me diga para onde enviar o guia e depois você segue para o pagamento seguro (Pix ou cartão).</p>
+<label for="nm">Nome</label><input id="nm" type="text" autocomplete="name" required>
+<label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+<label for="tl">Telefone (WhatsApp)</label><input id="tl" type="tel" autocomplete="tel" placeholder="(85) 90000-0000" required>
+<label class="ck"><input type="checkbox" id="ok" required><span>Autorizo o Leonardo Gondim a falar comigo por WhatsApp e e-mail sobre este guia e novos conteúdos. Posso pedir para sair a qualquer momento.</span></label>
+<button class="btn" type="submit" id="go">Ir para o pagamento</button><div class="err" id="er"></div></form></div>
+
 <script>
 (function(){var els=document.querySelectorAll('.rv');
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}

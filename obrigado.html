@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Obrigado! Seu guia está aqui</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#123D3C;--s:#F4EEE2;--o:#B8945A;--m:#5b6664}*{box-sizing:border-box;margin:0}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--s);color:var(--g);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.6}
+.c{max-width:520px;text-align:center}h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(36px,8vw,54px);line-height:1.05;margin:14px 0}
+em{color:var(--o)}.eb{font-size:12px;letter-spacing:.28em;font-weight:600;color:var(--o);text-transform:uppercase}
+img{width:100%;max-width:420px;border-radius:12px;margin:18px 0 22px}
+.btn{display:block;background:var(--o);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.12em;font-size:14px;text-transform:uppercase;padding:20px 26px;border-radius:6px;margin:10px 0}
+.btn.o{background:transparent;color:var(--g);border:1.5px solid var(--g)}p{color:var(--m);font-size:15px}.hide{display:none}
+</style></head><body><div class="c">
+<div id="wait"><div class="eb">Conferindo o pagamento</div><h1>Só um instante...</h1></div>
+<div id="ok" class="hide"><div class="eb">Pagamento confirmado</div><h1>Obrigado! <em>Seu guia está aqui.</em></h1>
+<img src="img/produto.jpg" alt="Guia de escolhas saudáveis em restaurantes de Fortaleza">
+<a class="btn" id="dl" href="#" download>Baixar o guia em PDF</a>
+<p style="margin:14px 0">Salve o PDF no celular. Se quiser ajuda, ou quiser uma consulta, chame no WhatsApp:</p>
+<a class="btn o" href="https://wa.me/5585991430433?text=Oi!%20Acabei%20de%20baixar%20o%20Guia%20de%20restaurantes%20de%20Fortaleza.">Falar no WhatsApp</a></div>
+<div id="no" class="hide"><div class="eb">Pagamento não encontrado</div><h1>Ainda não vimos <em>o pagamento</em></h1>
+<p style="margin:14px 0">Se você pagou agora há pouco, aguarde um minuto e atualize esta página. Se continuar, chame no WhatsApp com o comprovante e enviamos o guia.</p>
+<a class="btn" href="javascript:location.reload()">Atualizar</a>
+<a class="btn o" href="https://wa.me/5585991430433?text=Oi!%20Paguei%20o%20Guia%20de%20restaurantes%20e%20preciso%20do%20arquivo.">Falar no WhatsApp</a></div>
+</div><script>
+var q=new URLSearchParams(location.search),PDF='guia-fortaleza-k7x2q9m4.pdf';
+function show(id){['wait','ok','no'].forEach(function(x){document.getElementById(x).classList.toggle('hide',x!==id)})}
+if(!q.get('transaction_nsu')||!q.get('order_nsu')||!q.get('slug')){show('no')}
+else fetch('https://api.checkout.infinitepay.io/payment_check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'leonardo_gondim_',order_nsu:q.get('order_nsu'),transaction_nsu:q.get('transaction_nsu'),slug:q.get('slug')})})
+.then(function(r){return r.json()}).then(function(j){if(j&&j.paid&&j.success!==false&&(j.paid_amount||j.amount)>=990){document.getElementById('dl').href=PDF;show('ok')}else show('no')}).catch(function(){show('no')});
+</script></body></html>
