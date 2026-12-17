@@ -79,17 +79,10 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 .final .eb::before,.dark .eb::before{background:#d8c193}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-.modal{position:fixed;inset:0;background:rgba(18,61,60,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:50;backdrop-filter:blur(4px)}
-.modal.on{display:flex;animation:rise .35s both}
-.modal form{background:var(--s);border-radius:14px;padding:32px 28px;max-width:440px;width:100%;box-shadow:0 40px 90px rgba(0,0,0,.4);position:relative}
-.modal h3{font-size:30px;margin-bottom:6px}.modal p{font-size:14px;color:var(--m);margin-bottom:18px}
-.modal label{display:block;font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;margin:12px 0 5px}
-.modal input[type=text],.modal input[type=email],.modal input[type=tel]{width:100%;padding:14px;border:1px solid #cdbf9f;border-radius:6px;background:#fff;font:inherit;font-size:16px;color:var(--t)}
-.modal .ck{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--m);margin:16px 0 18px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:400}
-.modal .ck input{margin-top:3px}.modal button.btn{width:100%;border:0;cursor:pointer;font-family:inherit}
-.modal .x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--m)}
-.modal .err{color:#a33;font-size:13px;margin-top:10px;display:none}
 .logo{height:54px;width:auto}.flogo{height:120px;width:auto;display:block;margin:0 auto 14px}@media(max-width:560px){.top span{font-size:9px}.logo{height:44px}}
+.lead{max-width:460px;display:grid;gap:10px}.lead input{width:100%;padding:16px;border:1px solid #cdbf9f;border-radius:6px;background:#fff;font:inherit;font-size:16px;color:var(--t)}
+.lead input:focus{outline:2px solid var(--o);border-color:var(--o)}.lead button.btn{border:0;cursor:pointer;font-family:inherit;width:100%;margin-top:4px}
+.lead .err{color:#a33;font-size:13px;display:none}
 </style></head><body>
 
 <div class="top"><div class="wrap"><span>LEONARDO GONDIM · NUTRICIONISTA ESPORTIVO</span><span>FORTALEZA</span></div></div>
@@ -98,8 +91,11 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 <div><div class="eb">Guia em PDF · 88 páginas</div>
 <h1>Guia de escolhas saudáveis <em>em restaurantes de Fortaleza</em></h1>
 <p class="sub">As melhores escolhas para a sua refeição livre, feito por um nutricionista, na palma da mão.</p>
-<a class="btn" href="#COMPRAR" data-buy>Quero o guia por R$ 9,90</a>
-<p class="small">Pagamento único no Pix ou no cartão. Sem mensalidade.</p></div>
+<form id="f" class="lead" novalidate><input id="nm" type="text" placeholder="Seu nome" autocomplete="name" required>
+<input id="em" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+<input id="tl" type="tel" placeholder="Telefone com DDD (WhatsApp)" autocomplete="tel" required>
+<button class="btn" type="submit" id="go">Confirmar</button><div class="err" id="er"></div></form>
+<p class="small">R$ 9,90 · Pagamento único no Pix ou no cartão. Sem mensalidade. O guia chega logo depois de pagar.</p></div>
 <img class="shot" src="img/capa.jpg" alt="Capa do Guia de escolhas saudáveis em restaurantes de Fortaleza"></div></header>
 
 <section class="dark"><div class="wrap rv">
@@ -145,24 +141,15 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 <footer><div class="wrap"><img class="flogo" src="img/logo-leo-hd.png" alt="Leonardo Gondim">Leonardo Gondim · Nutricionista esportivo · Fortaleza · @leogondim_nutri
 <small>Os valores de calorias e proteína são estimativas. O guia não substitui o acompanhamento individual com nutricionista.</small></div></footer>
 
-<div class="modal" id="m"><form id="f" novalidate><button type="button" class="x" id="mx" aria-label="Fechar">×</button>
-<h3>Quase lá</h3><p>Me diga para onde enviar o guia e depois você segue para o pagamento seguro (Pix ou cartão).</p>
-<label for="nm">Nome</label><input id="nm" type="text" autocomplete="name" required>
-<label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
-<label for="tl">Telefone (WhatsApp)</label><input id="tl" type="tel" autocomplete="tel" placeholder="(85) 90000-0000" required>
-<label class="ck"><input type="checkbox" id="ok" required><span>Autorizo o Leonardo Gondim a falar comigo por WhatsApp e e-mail sobre este guia e novos conteúdos. Posso pedir para sair a qualquer momento.</span></label>
-<button class="btn" type="submit" id="go">Ir para o pagamento</button><div class="err" id="er"></div></form></div>
+
 <script>
 var FALLBACK='https://link.infinitepay.io/leonardo_gondim_/VC05-6UCerthcvB-9,90';
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLScMw-NdExsUPTGn3dhyHqu69Gcgm48459Ahi7nE5sTdjHlXCA/formResponse';
-var m=document.getElementById('m');
-document.querySelectorAll('[data-buy]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();m.classList.add('on');setTimeout(function(){document.getElementById('nm').focus()},50)})});
-document.getElementById('mx').onclick=function(){m.classList.remove('on')};
-m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});
+document.querySelectorAll('[data-buy]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=document.getElementById('f');f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('nm').focus({preventScroll:true})},500)})});
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
 var nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim(),tl=document.getElementById('tl').value.replace(/\D/g,''),er=document.getElementById('er');
 er.style.display='none';
-if(nm.length<2||!/^\S+@\S+\.\S+$/.test(em)||tl.length<10||!document.getElementById('ok').checked){er.textContent='Confira nome, e-mail, telefone com DDD e marque a autorização.';er.style.display='block';return}
+if(nm.length<2||!/^\S+@\S+\.\S+$/.test(em)||tl.length<10){er.textContent='Confira nome, e-mail e telefone com DDD.';er.style.display='block';return}
 var go=document.getElementById('go');go.textContent='Aguarde...';go.disabled=true;
 var fd=new URLSearchParams();fd.append('entry.1324313754',nm);fd.append('entry.903860186',em);fd.append('entry.4133933',tl);
 var save=fetch(FORM,{method:'POST',mode:'no-cors',body:fd}).catch(function(){});
