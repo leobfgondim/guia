@@ -159,7 +159,7 @@ var fd=new URLSearchParams();fd.append('entry.1324313754',nm);fd.append('entry.9
 try{localStorage.setItem('guiaEm',em);localStorage.setItem('guiaNm',nm)}catch(e){}
 var save=fetch(FORM,{method:'POST',mode:'no-cors',body:fd}).catch(function(){});
 var ph=tl.length<=11?'+55'+tl:'+'+tl;
-var link=fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'leonardo_gondim_',order_nsu:'guia-'+Date.now(),items:[{description:'Guia de escolhas saudáveis em restaurantes de Fortaleza',quantity:1,price:990}],redirect_url:'https://leobfgondim.github.io/guia/obrigado.html',customer:{name:nm}})}).then(function(r){return r.json()}).then(function(j){if(!j.url)throw 0;return j.url}).catch(function(){return null});
+var link=fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'leonardo_gondim_',order_nsu:'guia-'+Date.now(),items:[{description:'Guia de escolhas saudáveis em restaurantes de Fortaleza',quantity:1,price:990}],redirect_url:'https://leobfgondim.github.io/guia/obrigado.html',customer:{name:nm,email:em,phone_number:ph}})}).then(function(r){return r.json()}).then(function(j){if(!j.url)throw 0;return j.url}).catch(function(){return null});
 Promise.all([save,link]).then(function(r){if(r[1]){location.href=r[1]}else{go.textContent='Confirmar';go.disabled=false;er.textContent='Não deu para abrir o pagamento agora. Tente de novo em alguns segundos.';er.style.display='block'}});
 });
 </script>
