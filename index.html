@@ -144,6 +144,14 @@ details{transition:background .3s}details[open]{background:rgba(184,148,90,.07)}
 
 <footer><div class="wrap"><img class="flogo" src="img/logo-green.png" alt="Leonardo Gondim">Leonardo Gondim · Nutricionista esportivo · Fortaleza · @leogondim_nutri
 <small>Os valores de calorias e proteína são estimativas. O guia não substitui o acompanhamento individual com nutricionista.</small></div></footer>
+
+<div class="modal" id="m"><form id="f" novalidate><button type="button" class="x" id="mx" aria-label="Fechar">×</button>
+<h3>Quase lá</h3><p>Me diga para onde enviar o guia e depois você segue para o pagamento seguro (Pix ou cartão).</p>
+<label for="nm">Nome</label><input id="nm" type="text" autocomplete="name" required>
+<label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+<label for="tl">Telefone (WhatsApp)</label><input id="tl" type="tel" autocomplete="tel" placeholder="(85) 90000-0000" required>
+<label class="ck"><input type="checkbox" id="ok" required><span>Autorizo o Leonardo Gondim a falar comigo por WhatsApp e e-mail sobre este guia e novos conteúdos. Posso pedir para sair a qualquer momento.</span></label>
+<button class="btn" type="submit" id="go">Ir para o pagamento</button><div class="err" id="er"></div></form></div>
 <script>
 var FALLBACK='https://link.infinitepay.io/leonardo_gondim_/VC05-6UCerthcvB-9,90';
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLScMw-NdExsUPTGn3dhyHqu69Gcgm48459Ahi7nE5sTdjHlXCA/formResponse';
@@ -164,13 +172,6 @@ Promise.all([save,link]).then(function(r){location.href=r[1]});
 setTimeout(function(){location.href=FALLBACK},9000);
 });
 </script>
-<div class="modal" id="m"><form id="f" novalidate><button type="button" class="x" id="mx" aria-label="Fechar">×</button>
-<h3>Quase lá</h3><p>Me diga para onde enviar o guia e depois você segue para o pagamento seguro (Pix ou cartão).</p>
-<label for="nm">Nome</label><input id="nm" type="text" autocomplete="name" required>
-<label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
-<label for="tl">Telefone (WhatsApp)</label><input id="tl" type="tel" autocomplete="tel" placeholder="(85) 90000-0000" required>
-<label class="ck"><input type="checkbox" id="ok" required><span>Autorizo o Leonardo Gondim a falar comigo por WhatsApp e e-mail sobre este guia e novos conteúdos. Posso pedir para sair a qualquer momento.</span></label>
-<button class="btn" type="submit" id="go">Ir para o pagamento</button><div class="err" id="er"></div></form></div>
 
 <script>
 (function(){var els=document.querySelectorAll('.rv');
