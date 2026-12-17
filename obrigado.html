@@ -15,6 +15,7 @@ img{width:100%;max-width:420px;border-radius:12px;margin:18px 0 22px}
 <img src="img/produto.jpg" alt="Guia de escolhas saudáveis em restaurantes de Fortaleza">
 <a class="btn" id="dl" href="#" download>Baixar o guia em PDF</a>
 <p style="margin:14px 0">Salve o PDF no celular. Se quiser ajuda, ou quiser uma consulta, chame no WhatsApp:</p>
+<a class="btn o" id="bk" href="#">Enviar uma cópia do link para o meu e-mail</a>
 <a class="btn o" href="https://wa.me/5585991430433?text=Oi!%20Acabei%20de%20baixar%20o%20Guia%20de%20restaurantes%20de%20Fortaleza.">Falar no WhatsApp</a></div>
 <div id="no" class="hide"><div class="eb">Pagamento não encontrado</div><h1>Ainda não vimos <em>o pagamento</em></h1>
 <p style="margin:14px 0">Se você pagou agora há pouco, aguarde um minuto e atualize esta página. Se continuar, chame no WhatsApp com o comprovante e enviamos o guia.</p>
@@ -25,5 +26,5 @@ var q=new URLSearchParams(location.search),PDF='guia-fortaleza-k7x2q9m4.pdf';
 function show(id){['wait','ok','no'].forEach(function(x){document.getElementById(x).classList.toggle('hide',x!==id)})}
 if(!q.get('transaction_nsu')||!q.get('order_nsu')||!q.get('slug')){show('no')}
 else fetch('https://api.checkout.infinitepay.io/payment_check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'leonardo_gondim_',order_nsu:q.get('order_nsu'),transaction_nsu:q.get('transaction_nsu'),slug:q.get('slug')})})
-.then(function(r){return r.json()}).then(function(j){if(j&&j.paid&&j.success!==false&&(j.paid_amount||j.amount)>=990){document.getElementById('dl').href=PDF;show('ok')}else show('no')}).catch(function(){show('no')});
+.then(function(r){return r.json()}).then(function(j){if(j&&j.paid&&j.success!==false&&(j.paid_amount||j.amount)>=990){document.getElementById('dl').href=PDF;var em='';try{em=localStorage.getItem('guiaEm')||''}catch(e){}var m=document.getElementById('bk');if(m)m.href='mailto:'+encodeURIComponent(em)+'?subject='+encodeURIComponent('Meu Guia de restaurantes de Fortaleza (backup)')+'&body='+encodeURIComponent('Link para baixar o guia em PDF: '+PDF);show('ok')}else show('no')}).catch(function(){show('no')});
 </script></body></html>

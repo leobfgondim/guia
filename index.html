@@ -156,6 +156,7 @@ er.style.display='none';
 if(nm.length<2||!/^\S+@\S+\.\S+$/.test(em)||tl.length<10){er.textContent='Confira nome, e-mail e telefone com DDD.';er.style.display='block';return}
 var go=document.getElementById('go');go.textContent='Aguarde...';go.disabled=true;
 var fd=new URLSearchParams();fd.append('entry.1324313754',nm);fd.append('entry.903860186',em);fd.append('entry.4133933',tl);
+try{localStorage.setItem('guiaEm',em)}catch(e){}
 var save=fetch(FORM,{method:'POST',mode:'no-cors',body:fd}).catch(function(){});
 var ph=tl.length<=11?'+55'+tl:'+'+tl;
 var link=fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'leonardo_gondim_',order_nsu:'guia-'+Date.now(),items:[{description:'Guia de escolhas saudáveis em restaurantes de Fortaleza',quantity:1,price:990}],redirect_url:'https://leobfgondim.github.io/guia/obrigado.html',customer:{name:nm,email:em,phone_number:ph}})}).then(function(r){return r.json()}).then(function(j){if(!j.url)throw 0;return j.url}).catch(function(){return null});
